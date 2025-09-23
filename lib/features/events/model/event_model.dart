@@ -24,6 +24,7 @@ class EventModel {
     this.isFavorite = false,
   });
 
+
   Map<String, dynamic> toJson() {
     return {
       'id': id,

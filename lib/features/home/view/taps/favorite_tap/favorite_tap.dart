@@ -39,38 +39,40 @@ class FavoriteTap extends StatelessWidget {
               enabledColor: AppColors.primaryLightColor,
             ),
             SizedBox(height: size.height * 0.02),
-            
-            Expanded(
-              child: favoriteEvents.isEmpty ? Padding(
-                padding: const EdgeInsets.all(24.0),
-                child: Column(
-                  children: [
-                    SvgPicture.asset(AppAssets.emptyFaSvg),
-                    SizedBox(height:24),
-                    Text(
-                      "No Favorite Event Founded",
-                      style: AppTextStyle.bold20primaryLight.copyWith(
-                        fontSize: 20,
-                      ),
-                    ),
-                  ],
-                ),
-              ):ListView.separated(
-                itemBuilder: (context, index) => GestureDetector(
-                  onTap: () {
-                    Navigator.pushNamed(
-                      context,
-                      AppRoute.eventDetailsRouteName,
-                      arguments: favoriteEvents[index],
-                    );
-                  },
-                  child: EventViewItem(model: favoriteEvents[index]),
-                ),
 
-                separatorBuilder: (context, index) =>
-                    SizedBox(height: size.height * 0.02),
-                itemCount: favoriteEvents.length,
-              ),
+            Expanded(
+              child: favoriteEvents.isEmpty
+                  ? Padding(
+                      padding: const EdgeInsets.all(24.0),
+                      child: Column(
+                        children: [
+                          SvgPicture.asset(AppAssets.emptyFaSvg),
+                          SizedBox(height: 24),
+                          Text(
+                            "No Favorite Event Founded",
+                            style: AppTextStyle.bold20primaryLight.copyWith(
+                              fontSize: 20,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : ListView.separated(
+                      itemBuilder: (context, index) => GestureDetector(
+                        onTap: () {
+                          Navigator.pushNamed(
+                            context,
+                            AppRoute.eventDetailsRouteName,
+                            arguments: favoriteEvents[index],
+                          );
+                        },
+                        child: EventViewItem(model: favoriteEvents[index]),
+                      ),
+
+                      separatorBuilder: (context, index) =>
+                          SizedBox(height: size.height * 0.02),
+                      itemCount: favoriteEvents.length,
+                    ),
             ),
           ],
         ),

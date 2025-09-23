@@ -328,28 +328,26 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
           .then((value) {
             Navigator.pop(context);
             Fluttertoast.showToast(
-                msg: "Event Created Successfully",
-                toastLength: Toast.LENGTH_SHORT,
-                gravity: ToastGravity.CENTER,
-                timeInSecForIosWeb: 1,
-                backgroundColor:AppColors.primaryLightColor,
-                textColor: Colors.white,
-                fontSize: 16.0
+              msg: "Event Created Successfully",
+              toastLength: Toast.LENGTH_SHORT,
+              gravity: ToastGravity.CENTER,
+              timeInSecForIosWeb: 1,
+              backgroundColor: AppColors.primaryLightColor,
+              textColor: Colors.white,
+              fontSize: 16.0,
             );
-
-
           })
           .timeout(
             Duration(milliseconds: 500),
             onTimeout: () {
               Fluttertoast.showToast(
-                  msg: "Event Created Successfully",
-                  toastLength: Toast.LENGTH_SHORT,
-                  gravity: ToastGravity.CENTER,
-                  timeInSecForIosWeb: 1,
-                  backgroundColor: AppColors.primaryLightColor,
-                  textColor: Colors.white,
-                  fontSize: 16.0
+                msg: "Event Created Successfully",
+                toastLength: Toast.LENGTH_SHORT,
+                gravity: ToastGravity.CENTER,
+                timeInSecForIosWeb: 1,
+                backgroundColor: AppColors.primaryLightColor,
+                textColor: Colors.white,
+                fontSize: 16.0,
               );
             },
           );

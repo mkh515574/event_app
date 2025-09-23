@@ -40,9 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final appLocalizations = AppLocalizations.of(context)!;
 
     if (authController.userData.isEmpty) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     final UserModel model = authController.userData[0];
@@ -50,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final List<Widget> pages = [
       HomeTap(model: model),
       const MapTap(),
-       FavoriteTap(),
+      FavoriteTap(),
       ProfileTap(model: model),
     ];
 
