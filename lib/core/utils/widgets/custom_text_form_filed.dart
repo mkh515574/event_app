@@ -16,6 +16,7 @@ class CustomTextFormFiled extends StatelessWidget {
   final IconData? prefixIcon;
   final IconData? suffixIcon;
   final Function()? onSuffixPressed;
+  final bool canRequestFocus;
   final Color? enabledColor;
   final bool  hintTextStyle;
 
@@ -34,7 +35,7 @@ class CustomTextFormFiled extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.prefixIcon,
     this.suffixIcon,
-    this.onSuffixPressed, this.hintTextStyle = false,
+    this.onSuffixPressed, this.hintTextStyle = false,  this.canRequestFocus =true,
   });
 
   @override
@@ -45,8 +46,11 @@ class CustomTextFormFiled extends StatelessWidget {
       keyboardType: keyboardType,
       obscureText: obscureText,
       style: Theme.of(context).textTheme.bodySmall,
+      canRequestFocus: canRequestFocus,
       cursorColor: AppColors.primaryLightColor,
       maxLines: maxLines,
+
+
 
       decoration: InputDecoration(
         enabledBorder: outlineInputBorder(color: enabledColor!),

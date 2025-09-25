@@ -1,5 +1,3 @@
-import 'package:event_app/features/auth/model/user_model.dart';
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,13 +6,13 @@ import '../../../../../core/utils/app_colors.dart';
 import '../../../../../core/utils/app_route.dart';
 import '../../../../../core/utils/app_text_style.dart';
 import '../../../../../l10n/app_localizations.dart';
-import '../../../../auth/controller/auth_controller.dart';
+import '../../../../auth/data/models/respose/user_dto.dart';
 import 'widgets/bottom_sheet_view_item.dart';
 import 'widgets/custom_app_bar.dart';
 import 'widgets/drop_down_view.dart';
 
 class ProfileTap extends StatefulWidget {
-  final UserModel model;
+  final UserDto model;
   const ProfileTap({super.key, required this.model});
 
   @override
@@ -100,16 +98,7 @@ class _ProfileTapState extends State<ProfileTap> {
           padding: EdgeInsets.symmetric(horizontal: width * 0.04),
           child: ElevatedButton(
             onPressed: () {
-              final authController = Provider.of<AuthController>(context, listen: false);
 
-              authController.fullSignOut(context).then((value) {
-
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  AppRoute.loginRouteName,
-                      (route) => false,
-                );
-              });
 
             },
             style: ElevatedButton.styleFrom(
