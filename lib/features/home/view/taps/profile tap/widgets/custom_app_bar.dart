@@ -1,14 +1,14 @@
-import 'package:event_app/features/auth/model/user_model.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:event_app/core/utils/app_assets.dart';
 import 'package:event_app/core/utils/app_colors.dart';
 import 'package:event_app/core/utils/app_text_style.dart';
 
-class CustomAppBar extends StatelessWidget {
-  final UserModel user ;
+import '../../../../../auth/data/models/respose/user_dto.dart';
 
-   CustomAppBar({  required this.user,super.key});
+class CustomAppBar extends StatelessWidget {
+  final UserDto user ;
+
+   const CustomAppBar({  required this.user,super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +17,6 @@ class CustomAppBar extends StatelessWidget {
 
 
     String languageCode = Localizations.localeOf(context).languageCode;
-    var auth = FirebaseAuth.instance.currentUser;
 
     return Container(
       height: height * 0.24,

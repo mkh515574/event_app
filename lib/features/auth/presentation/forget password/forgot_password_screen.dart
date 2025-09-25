@@ -2,7 +2,8 @@ import 'package:event_app/core/utils/app_assets.dart';
 import 'package:event_app/core/utils/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 
-import '../../../core/utils/widgets/custom_text_form_filed.dart';
+import '../../../../core/utils/widgets/custom_text_form_filed.dart';
+
 
 class ForgotPasswordScreen extends StatelessWidget {
    ForgotPasswordScreen({super.key});

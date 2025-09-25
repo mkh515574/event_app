@@ -1,4 +1,4 @@
-class UserModel {
+class UserDto {
   String name;
   String email;
   static const String collectionName = "Users";
@@ -6,7 +6,7 @@ class UserModel {
   String userImage;
   String createdAt;
 
-  UserModel({
+  UserDto({
     required this.createdAt,
     required this.name,
     required this.email,
@@ -24,7 +24,7 @@ class UserModel {
     };
   }
 
-  UserModel.fromJson(Map<String, dynamic> json)
+  UserDto.fromJson(Map<String, dynamic> json)
     : this(
         name: json['name'],
         email: json['email'],

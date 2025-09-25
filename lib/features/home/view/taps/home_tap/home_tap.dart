@@ -1,15 +1,15 @@
-import 'package:event_app/features/auth/model/user_model.dart';
 
 import 'package:flutter/material.dart';
 
 import 'package:provider/provider.dart';
 
+import '../../../../auth/data/models/respose/user_dto.dart';
 import '../../../controller/home_provider.dart';
 import 'widgets/home_app_bar.dart';
 import 'widgets/home_tap_view_body.dart';
 
 class HomeTap extends StatelessWidget {
-  final UserModel model;
+  final UserDto model;
   const HomeTap({super.key, required this.model});
 
   @override
