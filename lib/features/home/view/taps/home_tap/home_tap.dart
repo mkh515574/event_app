@@ -3,14 +3,16 @@ import 'package:flutter/material.dart';
 
 import 'package:provider/provider.dart';
 
-import '../../../../auth/data/models/respose/user_dto.dart';
+import '../../../../auth/domain/entities/response/user.dart';
 import '../../../controller/home_provider.dart';
 import 'widgets/home_app_bar.dart';
 import 'widgets/home_tap_view_body.dart';
 
 class HomeTap extends StatelessWidget {
-  final UserDto model;
-  const HomeTap({super.key, required this.model});
+  final User model = User(createdAt: '', name: '', email: ''
+
+  );
+  HomeTap({super.key});
 
   @override
   Widget build(BuildContext context) {

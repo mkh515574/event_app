@@ -28,6 +28,24 @@ import '../../../features/auth/presentation/login/viewModel/login_cubit.dart'
     as _i868;
 import '../../../features/auth/presentation/register/viewModel/register_view_model.dart'
     as _i968;
+import '../../../features/events/data/data_sources/remote/events_remote_data_sources.dart'
+    as _i1058;
+import '../../../features/events/data/data_sources/remote/impl/events_remote_data_sources_impl.dart'
+    as _i923;
+import '../../../features/events/data/repositories/events_repository_impl.dart'
+    as _i1050;
+import '../../../features/events/domain/repositories/events_repository.dart'
+    as _i150;
+import '../../../features/events/domain/use_cases/add_event_use_case.dart'
+    as _i799;
+import '../../../features/events/domain/use_cases/delete_event_use_case.dart'
+    as _i947;
+import '../../../features/events/domain/use_cases/get_events_use_case.dart'
+    as _i935;
+import '../../../features/events/domain/use_cases/update_event_use_case.dart'
+    as _i746;
+import '../../../features/events/presentation/create_event/viewModel/create_event_view_model.dart'
+    as _i727;
 import '../../utils/firebase_service.dart' as _i547;
 import '../../utils/firebase_utils.dart' as _i995;
 
@@ -38,16 +56,50 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
-    gh.factory<_i547.FirebaseService>(() => _i547.FirebaseService.new());
     gh.factory<_i995.FireBaseUtils>(() => _i995.FireBaseUtils());
+    gh.factory<_i547.FirebaseService>(() => _i547.FirebaseService.new());
+    gh.factory<_i1058.EventsRemoteDataSources>(
+      () => _i923.EventsRemoteDataSourcesImpl(
+        firebaseService: gh<_i547.FirebaseService>(),
+      ),
+    );
     gh.factory<_i479.AuthRemoteDataSources>(
       () => _i852.AuthRemoteDataSourcesImpl(
         firebaseService: gh<_i547.FirebaseService>(),
       ),
     );
+    gh.factory<_i150.EventsRepository>(
+      () => _i1050.EventsRepositoryImpl(
+        remoteDataSources: gh<_i1058.EventsRemoteDataSources>(),
+      ),
+    );
     gh.factory<_i234.AuthRepository>(
       () => _i365.AuthRepositoryImpl(
         remoteDataSources: gh<_i479.AuthRemoteDataSources>(),
+      ),
+    );
+    gh.factory<_i799.AddEventUseCase>(
+      () =>
+          _i799.AddEventUseCase(eventsRepository: gh<_i150.EventsRepository>()),
+    );
+    gh.factory<_i947.DeleteEventUseCase>(
+      () => _i947.DeleteEventUseCase(
+        eventsRepository: gh<_i150.EventsRepository>(),
+      ),
+    );
+    gh.factory<_i935.GetEventsUseCase>(
+      () => _i935.GetEventsUseCase(
+        eventsRepository: gh<_i150.EventsRepository>(),
+      ),
+    );
+    gh.factory<_i746.UpdateEventUseCase>(
+      () => _i746.UpdateEventUseCase(
+        eventsRepository: gh<_i150.EventsRepository>(),
+      ),
+    );
+    gh.factory<_i727.CreateEventViewModel>(
+      () => _i727.CreateEventViewModel(
+        addEventUseCase: gh<_i799.AddEventUseCase>(),
       ),
     );
     gh.factory<_i933.LoginUseCase>(

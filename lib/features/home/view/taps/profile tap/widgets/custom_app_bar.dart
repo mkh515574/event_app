@@ -3,10 +3,10 @@ import 'package:event_app/core/utils/app_assets.dart';
 import 'package:event_app/core/utils/app_colors.dart';
 import 'package:event_app/core/utils/app_text_style.dart';
 
-import '../../../../../auth/data/models/respose/user_dto.dart';
+import '../../../../../auth/domain/entities/response/user.dart';
 
 class CustomAppBar extends StatelessWidget {
-  final UserDto user ;
+  final User user ;
 
    const CustomAppBar({  required this.user,super.key});
 

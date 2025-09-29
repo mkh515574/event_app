@@ -35,10 +35,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
 
     final List<Widget> pages = [
-      //HomeTap(model: model),
+      HomeTap(),
       const MapTap(),
       FavoriteTap(),
-     // ProfileTap(model: model),
+      ProfileTap(),
     ];
 
     return Scaffold(

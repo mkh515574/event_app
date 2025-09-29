@@ -3,28 +3,16 @@ import 'package:provider/provider.dart';
 
 import '../../../../../core/providers/app_language_provider.dart';
 import '../../../../../core/utils/app_colors.dart';
-import '../../../../../core/utils/app_route.dart';
 import '../../../../../core/utils/app_text_style.dart';
 import '../../../../../l10n/app_localizations.dart';
-import '../../../../auth/data/models/respose/user_dto.dart';
+import '../../../../auth/domain/entities/response/user.dart';
 import 'widgets/bottom_sheet_view_item.dart';
 import 'widgets/custom_app_bar.dart';
 import 'widgets/drop_down_view.dart';
 
-class ProfileTap extends StatefulWidget {
-  final UserDto model;
-  const ProfileTap({super.key, required this.model});
-
-  @override
-  State<ProfileTap> createState() => _ProfileTapState();
-}
-
-class _ProfileTapState extends State<ProfileTap> {
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-  }
+class ProfileTap extends StatelessWidget{
+   User model = User(createdAt: '', name: '', email: '');
+   ProfileTap({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +32,7 @@ class _ProfileTapState extends State<ProfileTap> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomAppBar(
-          user : widget.model
+          user : model
         ),
         SizedBox(height: height * 0.02),
         DropDownView(
@@ -57,11 +45,10 @@ class _ProfileTapState extends State<ProfileTap> {
               val1: appLocalizations.english,
               val2: appLocalizations.arabic,
               onSelect: (String selected) {
-                setState(() {
+
                   appLanguageProvider.changeLanguage(
                     selected == appLocalizations.english ? "en" : "ar",
                   );
-                });
               },
               selectedValue: isEnglish
                   ? appLocalizations.english
@@ -79,13 +66,13 @@ class _ProfileTapState extends State<ProfileTap> {
               val1: appLocalizations.light,
               val2: appLocalizations.dark,
               onSelect: (String selected) {
-                setState(() {
+
                   appLanguageProvider.setThemeMode(
                     selected == appLocalizations.light
                         ? ThemeMode.light
                         : ThemeMode.dark,
                   );
-                });
+
               },
               selectedValue: isLight
                   ? appLocalizations.light

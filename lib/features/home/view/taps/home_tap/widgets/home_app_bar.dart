@@ -6,12 +6,12 @@ import '../../../../../../core/providers/app_language_provider.dart';
 import '../../../../../../core/utils/app_assets.dart';
 import '../../../../../../core/utils/app_colors.dart';
 import '../../../../../../core/utils/app_text_style.dart';
-import '../../../../../auth/data/models/respose/user_dto.dart';
+import '../../../../../auth/domain/entities/response/user.dart';
 import '../../../../controller/home_provider.dart';
 import '../../../widgets/tap_view_item.dart';
 
 class HomeAppBar extends StatelessWidget {
-  final UserDto model;
+  final User model;
   final HomeProvider homeProvider;
   const HomeAppBar({super.key, required this.model, required this.homeProvider});
 

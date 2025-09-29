@@ -80,7 +80,8 @@ class FirebaseService {
       // Check if user already exists
       final doc = await getDocument(collection: 'Users', docId: uid);
       if (!doc.exists) {
-        await setDocument(
+
+        await setDocument<UserDto>(
           collection: UserDto.collectionName,
           docId: uid,
           data: UserDto(
@@ -88,8 +89,11 @@ class FirebaseService {
             name: googleUser.displayName!,
             email: googleUser.email,
             createdAt: FieldValue.serverTimestamp().toString(),
-          ).toJson(),
+          ),
+          toJson: (dto) => dto.toJson(),
+          fromJson: (data, docId) => UserDto.fromJson(data),
         );
+
       }
 
       return AuthResponseDto.success(uid);
@@ -115,7 +119,7 @@ class FirebaseService {
 
       final uid = firebaseUser.uid;
 
-      await setDocument(
+      await setDocument<UserDto>(
         collection: UserDto.collectionName,
         docId: uid,
         data: UserDto(
@@ -123,7 +127,9 @@ class FirebaseService {
           name: registerRequestDto.name!,
           email: registerRequestDto.email!,
           createdAt: FieldValue.serverTimestamp().toString(),
-        ).toJson(),
+        ),
+        toJson: (dto) => dto.toJson(),
+        fromJson: (data, docId) => UserDto.fromJson(data),
       );
 
       return AuthResponseDto.success(uid);
@@ -154,14 +160,38 @@ class FirebaseService {
 
   // ==================== FIRESTORE ====================
 
-  Future<void> setDocument({
+  Future<void> setDocument<T>({
     required String collection,
-    required String docId,
-    required Map<String, dynamic> data,
+    String? docId, // خليه اختياري
+    required T data,
+    required Map<String, dynamic> Function(T value) toJson,
+    required T Function(Map<String, dynamic> data, String documentId) fromJson,
   }) async {
-    await _firestore.collection(collection).doc(docId).set(data);
+    final ref = _firestore.collection(collection).withConverter<T>(
+      fromFirestore: (snapshot, _) => fromJson(snapshot.data()!, snapshot.id),
+      toFirestore: (value, _) => toJson(value),
+    );
+
+    if (docId == null || docId.isEmpty) {
+      // 🟢 لو مفيش docId، خلّي Firestore يولد ID
+      await ref.add(data);
+    } else {
+      // 🟢 لو docId متبعت، استخدمه
+      await ref.doc(docId).set(data);
+    }
   }
 
+  String generateDocId(String collection) {
+    return _firestore.collection(collection).doc().id;
+  }
+
+
+  Future<void> deleteDocument({
+    required String collection,
+    required String docId,
+  }) async {
+    await _firestore.collection(collection).doc(docId).delete();
+  }
   Future<DocumentSnapshot<Map<String, dynamic>>> getDocument({
     required String collection,
     required String docId,
@@ -169,10 +199,15 @@ class FirebaseService {
     return await _firestore.collection(collection).doc(docId).get();
   }
 
-  Stream<QuerySnapshot<Map<String, dynamic>>> getCollectionStream(
-    String collection,
-  ) {
-    return _firestore.collection(collection).snapshots();
+  CollectionReference<T> getCollection<T>({
+    required String collection,
+    required T Function(Map<String, dynamic> data, String documentId) fromJson,
+    required Map<String, dynamic> Function(T value) toJson,
+  }) {
+    return _firestore.collection(collection).withConverter<T>(
+      fromFirestore: (snapshot, _) => fromJson(snapshot.data()!, snapshot.id),
+      toFirestore: (value, _) => toJson(value),
+    );
   }
 
   // ==================== STORAGE ====================

@@ -3,17 +3,19 @@ import 'package:event_app/core/utils/app_assets.dart';
 import 'package:event_app/core/utils/app_colors.dart';
 import 'package:event_app/core/utils/widgets/custom_button.dart';
 import 'package:event_app/core/utils/widgets/custom_text_form_filed.dart';
-import 'package:event_app/features/events/create_event/widgets/date_or_time_view_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/providers/app_language_provider.dart';
-import '../../../core/utils/app_text_style.dart';
-import '../../../core/utils/events_assets.dart';
-import '../../home/view/widgets/tap_view_item.dart';
-import '../../../l10n/app_localizations.dart';
+import '../../../../core/providers/app_language_provider.dart';
+import '../../../../core/utils/app_text_style.dart';
+import '../../../../core/utils/events_assets.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../home/view/widgets/tap_view_item.dart';
+import '../create_event/view/widgets/date_or_time_view_item.dart';
+
+
 
 class EditEventScreen extends StatefulWidget {
   const EditEventScreen({super.key});
@@ -142,7 +144,7 @@ class _EditEventScreenState extends State<EditEventScreen> {
                 prefixIcon: Icons.edit_note_outlined,
                 validator: (value){
                   if (value == null || value.isEmpty) {
-                    return 'Please enter event title';
+                    return 'Please enter events title';
                   }
                   return null;
                 },
@@ -159,7 +161,7 @@ class _EditEventScreenState extends State<EditEventScreen> {
                 maxLines: 4,
                 validator: (value){
                   if (value == null || value.isEmpty) {
-                    return 'Please enter event description';
+                    return 'Please enter events description';
                   }
                   return null;
                 },
@@ -169,7 +171,7 @@ class _EditEventScreenState extends State<EditEventScreen> {
               SizedBox(height: height * 0.02),
               DateOrTimeViewItem(
                 isEmpty: formattedTime.isEmpty,
-                error: "Please enter event time",
+                error: "Please enter events time",
                 label: formattedDate.isEmpty ? "Choose Date" : formattedDate,
                 icon: Icons.calendar_month,
                 title: "Event Date",
@@ -184,7 +186,7 @@ class _EditEventScreenState extends State<EditEventScreen> {
               ),
               DateOrTimeViewItem(
                 isEmpty: formattedTime.isEmpty,
-                error: "Please enter event time",
+                error: "Please enter events time",
                 label: formattedTime.isEmpty? "Choose Time" : formattedTime,
                 icon: Icons.access_time,
                 title: "Event Time",
