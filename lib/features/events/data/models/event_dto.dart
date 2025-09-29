@@ -1,6 +1,6 @@
 
 
-class EventModel {
+class EventDto {
   static const String collectionName = "Events";
   String title;
   String id;
@@ -12,7 +12,7 @@ class EventModel {
   String timeOfDay;
   bool isFavorite;
 
-  EventModel({
+  EventDto({
     required this.title,
     this.id = "",
     this.userId = "",
@@ -39,7 +39,7 @@ class EventModel {
     };
   }
 
-  EventModel.fromJson(Map<String, dynamic> json)
+  EventDto.fromJson(Map<String, dynamic> json)
     : this(
         id: json['id'],
         imagePath: json['image_path'],

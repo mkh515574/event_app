@@ -44,9 +44,9 @@ class DefaultFirebaseOptions {
     apiKey: 'AIzaSyANGfd10kLzYBeRXhJW6pwYrtf3RpXq8kM',
     appId: '1:762713879415:web:3c94d485b4dd2e88cd6772',
     messagingSenderId: '762713879415',
-    projectId: 'event-app-6eff4',
-    authDomain: 'event-app-6eff4.firebaseapp.com',
-    storageBucket: 'event-app-6eff4.firebasestorage.app',
+    projectId: 'events-app-6eff4',
+    authDomain: 'events-app-6eff4.firebaseapp.com',
+    storageBucket: 'events-app-6eff4.firebasestorage.app',
     measurementId: 'G-HW287P0VEW',
   );
 
@@ -54,16 +54,16 @@ class DefaultFirebaseOptions {
     apiKey: 'AIzaSyBZxMSlXEymVtnE70Pz05HXD3jIxGDRB-E',
     appId: '1:762713879415:android:1d422dca3bc9e73ccd6772',
     messagingSenderId: '762713879415',
-    projectId: 'event-app-6eff4',
-    storageBucket: 'event-app-6eff4.firebasestorage.app',
+    projectId: 'events-app-6eff4',
+    storageBucket: 'events-app-6eff4.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBucKgCIG2suA5VTNqsNnu8UYCgYqjjifQ',
     appId: '1:762713879415:ios:a9a40922935b029ecd6772',
     messagingSenderId: '762713879415',
-    projectId: 'event-app-6eff4',
-    storageBucket: 'event-app-6eff4.firebasestorage.app',
+    projectId: 'events-app-6eff4',
+    storageBucket: 'events-app-6eff4.firebasestorage.app',
     iosBundleId: 'com.example.eventApp',
   );
 
@@ -71,8 +71,8 @@ class DefaultFirebaseOptions {
     apiKey: 'AIzaSyBucKgCIG2suA5VTNqsNnu8UYCgYqjjifQ',
     appId: '1:762713879415:ios:a9a40922935b029ecd6772',
     messagingSenderId: '762713879415',
-    projectId: 'event-app-6eff4',
-    storageBucket: 'event-app-6eff4.firebasestorage.app',
+    projectId: 'events-app-6eff4',
+    storageBucket: 'events-app-6eff4.firebasestorage.app',
     iosBundleId: 'com.example.eventApp',
   );
 
@@ -80,9 +80,9 @@ class DefaultFirebaseOptions {
     apiKey: 'AIzaSyANGfd10kLzYBeRXhJW6pwYrtf3RpXq8kM',
     appId: '1:762713879415:web:89b7398f11e53ddecd6772',
     messagingSenderId: '762713879415',
-    projectId: 'event-app-6eff4',
-    authDomain: 'event-app-6eff4.firebaseapp.com',
-    storageBucket: 'event-app-6eff4.firebasestorage.app',
+    projectId: 'events-app-6eff4',
+    authDomain: 'events-app-6eff4.firebaseapp.com',
+    storageBucket: 'events-app-6eff4.firebasestorage.app',
     measurementId: 'G-DYL50L77J2',
   );
 }

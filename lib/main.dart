@@ -1,6 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:event_app/features/auth/presentation/register/viewModel/register_view_model.dart';
-
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,6 +8,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/config/di/di.dart';
+import 'core/helper/bloc_observer.dart';
 import 'core/providers/app_language_provider.dart';
 import 'core/services/shared_prefs.dart';
 import 'core/utils/app_theme.dart';
@@ -20,16 +20,24 @@ import 'features/home/controller/home_provider.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  configureDependencies();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await FirebaseFirestore.instance.disableNetwork();
+  Bloc.observer = MyBlocObserver();
 
+
+
+  configureDependencies();
+  await Firebase.initializeApp(
+      name: "dev project",
+      options: DefaultFirebaseOptions.currentPlatform);
+
+  await FirebaseFirestore.instance.disableNetwork();
   await FirebaseFirestore.instance.enableNetwork();
+
   final prefs = await SharedPreferences.getInstance();
   final hasSeenOnBoarding =
       prefs.getBool(SharedPrefsKeys.onBoardingCompleted) ?? false;
+
   final language = await getLanguage();
   final themeMode = await getThemeMode();
 
@@ -39,8 +47,8 @@ void main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => appLanguageProvider),
-        ChangeNotifierProvider(create: (context) => HomeProvider()),
+        ChangeNotifierProvider(create: (_) => appLanguageProvider),
+        ChangeNotifierProvider(create: (_) => HomeProvider()),
       ],
       child: MyApp(showOnBoarding: !hasSeenOnBoarding),
     ),
@@ -61,10 +69,10 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-        return  MultiBlocProvider(
+        return MultiBlocProvider(
           providers: [
-            BlocProvider(create: (context) => getIt<LoginCubit>(),),
-            BlocProvider(create: (context) => getIt<RegisterViewModel>(),),
+            BlocProvider(create: (_) => getIt<LoginCubit>()),
+            BlocProvider(create: (_) => getIt<RegisterViewModel>()),
           ],
           child: MaterialApp(
             theme: AppTheme.lightTheme,
@@ -74,20 +82,11 @@ class MyApp extends StatelessWidget {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             locale: appLanguageProvider.locale,
-            initialRoute: AppRoute.loginRouteName,
-
-            // initialRoute: showOnBoarding
-            //     ? AppRoute.onBoardingPersonalizeRouteName
-            //     : (FirebaseAuth.instance.currentUser != null
-            //     ? AppRoute.homeRouteName
-            //     : AppRoute.loginRouteName),
-            //
+            initialRoute: AppRoute.homeRouteName,
             routes: AppRoute.routes,
-
-          )
+          ),
         );
       },
     );
-
   }
 }

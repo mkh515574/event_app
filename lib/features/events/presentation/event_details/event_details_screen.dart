@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/utils/app_assets.dart';
-import '../../../core/utils/app_colors.dart';
-import '../../../core/utils/app_route.dart';
-import '../../../core/utils/app_text_style.dart';
-import '../../home/controller/home_provider.dart';
-import '../model/event_model.dart';
 import 'package:intl/intl.dart';
+
+import '../../../../core/utils/app_assets.dart';
+import '../../../../core/utils/app_colors.dart';
+import '../../../../core/utils/app_route.dart';
+import '../../../../core/utils/app_text_style.dart';
+import '../../../home/controller/home_provider.dart';
+import '../../domain/entities/event.dart';
 
 class EventDetailsScreen extends StatelessWidget {
   const EventDetailsScreen({super.key});
@@ -16,7 +17,7 @@ class EventDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.of(context).size.width;
-    var model = ModalRoute.of(context)!.settings.arguments as EventModel;
+    var model = ModalRoute.of(context)!.settings.arguments as Event;
     var homeProvider = Provider.of<HomeProvider>(context);
     var height = MediaQuery.of(context).size.height;
     return Scaffold(

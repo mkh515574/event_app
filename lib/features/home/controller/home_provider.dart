@@ -1,16 +1,18 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:event_app/core/utils/firebase_utils.dart';
+import 'package:event_app/core/utils/firebase_service.dart';
+import 'package:event_app/features/events/data/mapper/events_mapper.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../../events/model/event_model.dart';
+import '../../events/data/models/event_dto.dart';
+import '../../events/domain/entities/event.dart';
 
 class HomeProvider extends ChangeNotifier {
-  List<EventModel> events = [];
-  List<EventModel> favoriteEvents = [];
+  List<Event> events = [];
+  List<Event> favoriteEvents = [];
 
   static List<Map<String, IconData>> getCategories(BuildContext context) {
     final local = AppLocalizations.of(context)!;
@@ -31,16 +33,19 @@ class HomeProvider extends ChangeNotifier {
   var auth = FirebaseAuth.instance.currentUser;
 
   int selectedIndex = 0;
-  StreamSubscription<QuerySnapshot<EventModel>>? _eventsSubscription;
+  StreamSubscription<QuerySnapshot<Event>>? _eventsSubscription;
 
   void getAllEvents() {
     _eventsSubscription?.cancel();
 
-    _eventsSubscription = FireBaseUtils.getEventsCollection()
-        .where("userId", isEqualTo: FirebaseAuth.instance.currentUser?.uid)
+      FirebaseService().getCollection<EventDto>(
+      collection: EventDto.collectionName,
+      fromJson: (data, docId) => EventDto.fromJson(data),
+      toJson: (event) => event.toJson(),
+    ).where("userId", isEqualTo: FirebaseAuth.instance.currentUser?.uid)
         .snapshots()
         .listen((querySnapshot) {
-          events = querySnapshot.docs.map((doc) => doc.data()).toList();
+          events = querySnapshot.docs.map((doc) => doc.data().toEvent()).toList();
           favoriteEvents = events;
           notifyListeners();
         });
@@ -55,13 +60,17 @@ class HomeProvider extends ChangeNotifier {
   }
 
   void getFelteredEvents(String category) async {
-    QuerySnapshot<EventModel> querySnapshot =
-        await FireBaseUtils.getEventsCollection()
-            .where("category_name", isEqualTo: category)
+    QuerySnapshot<EventDto> querySnapshot =
+
+        await FirebaseService().getCollection<EventDto>(
+          collection: EventDto.collectionName,
+          fromJson: (data, docId) => EventDto.fromJson(data),
+          toJson: (event) => event.toJson(),
+        ).where("category_name", isEqualTo: category)
             .where("userId", isEqualTo: auth!.uid)
             .get();
     favoriteEvents = querySnapshot.docs.map((e) {
-      return e.data();
+      return e.data().toEvent();
     }).toList();
     notifyListeners();
   }
@@ -70,7 +79,11 @@ class HomeProvider extends ChangeNotifier {
     String eventId,
     bool isFavorite,
   ) async {
-    await FireBaseUtils.getEventsCollection().doc(eventId).update({
+    FirebaseService().getCollection<EventDto>(
+      collection: EventDto.collectionName,
+      fromJson: (data, docId) => EventDto.fromJson(data),
+      toJson: (event) => event.toJson(),
+    ).doc(eventId).update({
       'is_favorite': isFavorite,
     });
 
@@ -78,9 +91,14 @@ class HomeProvider extends ChangeNotifier {
   }
 
   void deleteEvent(String eventId, context) {
-    FireBaseUtils.deleteEvent(eventId).then((val) {
-      Navigator.pop(context);
-    });
+     FirebaseService().deleteDocument(
+      collection: EventDto.collectionName,
+      docId: eventId,
+    ).then((val){
+       Navigator.pop(context);
+
+     });
+
   }
 
   void setSelectedIndex(int index, BuildContext context) {

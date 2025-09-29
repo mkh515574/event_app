@@ -1,11 +1,11 @@
 
-import 'package:event_app/features/events/model/event_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:intl/intl.dart';
 
 
+import '../../../features/events/domain/entities/event.dart';
 import '../../../features/home/controller/home_provider.dart';
 import '../../providers/app_language_provider.dart';
 import '../app_colors.dart';
@@ -13,7 +13,7 @@ import '../app_text_style.dart';
 import '../events_assets.dart';
 
 class EventViewItem extends StatefulWidget {
-  final EventModel model;
+  final Event model;
 
 
   const EventViewItem({
